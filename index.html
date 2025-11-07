@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayLocal - Find Your Perfect Homestay</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Custom colors for platform */
+  --color-blue-primary: #2563EB;
+  --color-blue-hover: #1d4ed8;
+  --color-orange-accent: #f97316;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+  }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-16) var(--space-32);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-blue-primary);
+}
+
+.nav {
+    display: flex;
+    gap: var(--space-32);
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    transition: color var(--duration-fast);
+}
+
+.nav a:hover {
+    color: var(--color-blue-primary);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 500px;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&h=500&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: var(--space-16);
+    font-weight: var(--font-weight-bold);
+}
+
+.hero p {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-32);
+}
+
+/* Search Bar */
+.search-bar {
+    background: white;
+    padding: var(--space-24);
+    border-radius: var(--radius-lg);
+    display: flex;
+    gap: var(--space-16);
+    box-shadow: var(--shadow-lg);
+    max-width: 900px;
+    width: 90%;
+}
+
+.search-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.search-field label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.search-field input,
+.search-field select {
+    padding: var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family-base);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+    outline: var(--focus-outline);
+    border-color: var(--color-primary);
+}
+
+.btn-search {
+    align-self: flex-end;
+    padding: var(--space-12) var(--space-32);
+    background: var(--color-blue-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: background var(--duration-fast);
+}
+
+.btn-search:hover {
+    background: var(--color-blue-hover);
+}
+
+/* Container */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-32);
+}
+
+/* Section Titles */
+.section-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-24);
+    color: var(--color-text);
+}
+
+/* Property Cards */
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-24);
+    margin-bottom: var(--space-32);
+}
+
+.property-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--duration-normal), box-shadow var(--duration-normal);
+}
+
+.property-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.property-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.property-details {
+    padding: var(--space-16);
+}
+
+.property-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-8);
+}
+
+.property-location {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.property-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-12);
+}
+
+.property-price {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-blue-primary);
+}
+
+.property-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.amenities {
+    display: flex;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+    flex-wrap: wrap;
+}
+
+.amenity-badge {
+    background: var(--color-bg-1);
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    color: var(--color-text);
+}
+
+/* Destinations */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-32);
+}
+
+.destination-card {
+    position: relative;
+    height: 200px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--duration-normal);
+}
+
+.destination-card:hover {
+    transform: scale(1.05);
+}
+
+.destination-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.destination-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: white;
+    padding: var(--space-16);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Footer */
+.footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-32);
+    margin-top: var(--space-32);
+}
+
+.footer-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-32);
+}
+
+.footer-section h3 {
+    margin-bottom: var(--space-12);
+    font-size: var(--font-size-lg);
+}
+
+.footer-section a {
+    display: block;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    margin-bottom: var(--space-8);
+}
+
+.footer-section a:hover {
+    color: var(--color-primary);
+}
+
+/* Search Results Page */
+.search-results-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-32);
+}
+
+.filters-sidebar {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.filter-section {
+    margin-bottom: var(--space-24);
+    padding-bottom: var(--space-24);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.filter-section:last-child {
+    border-bottom: none;
+}
+
+.filter-section h3 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-12);
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    cursor: pointer;
+}
+
+.price-range {
+    margin-top: var(--space-12);
+}
+
+.price-range input[type="range"] {
+    width: 100%;
+    margin: var(--space-8) 0;
+}
+
+.price-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-24);
+}
+
+.results-count {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+}
+
+.sort-dropdown select {
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm);
+}
+
+/* Property Detail Page */
+.property-detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: var(--space-32);
+}
+
+.gallery {
+    width: 100%;
+    margin-bottom: var(--space-24);
+}
+
+.main-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-16);
+}
+
+.thumbnail-carousel {
+    display: flex;
+    gap: var(--space-8);
+    overflow-x: auto;
+}
+
+.thumbnail {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+    border-color: var(--color-blue-primary);
+}
+
+.property-header {
+    margin-bottom: var(--space-24);
+}
+
+.property-title {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-8);
+}
+
+.host-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    margin-top: var(--space-12);
+}
+
+.verified-badge {
+    background: var(--color-bg-3);
+    color: var(--color-success);
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.description {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-24);
+}
+
+.amenities-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-12);
+    margin-bottom: var(--space-24);
+}
+
+.amenity-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.house-rules {
+    background: var(--color-bg-2);
+    padding: var(--space-16);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-24);
+}
+
+.house-rules ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-12);
+}
+
+.house-rules li {
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.house-rules li:last-child {
+    border-bottom: none;
+}
+
+/* Reviews */
+.reviews {
+    margin-bottom: var(--space-32);
+}
+
+.review-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    padding: var(--space-16);
+    margin-bottom: var(--space-12);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-8);
+}
+
+.review-author {
+    font-weight: var(--font-weight-semibold);
+}
+
+.review-text {
+    color: var(--color-text-secondary);
+}
+
+/* Attractions */
+.attractions-section {
+    margin-bottom: var(--space-32);
+}
+
+.tabs {
+    display: flex;
+    gap: var(--space-16);
+    margin-bottom: var(--space-16);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.tab {
+    padding: var(--space-12) var(--space-16);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    transition: all var(--duration-fast);
+    margin-bottom: -2px;
+}
+
+.tab:hover {
+    color: var(--color-text);
+}
+
+.tab.active {
+    color: var(--color-blue-primary);
+    border-bottom-color: var(--color-blue-primary);
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-16);
+}
+
+.attraction-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    padding: var(--space-16);
+}
+
+.attraction-name {
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-4);
+}
+
+.attraction-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* Booking Sidebar */
+.booking-sidebar {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.nightly-rate {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-blue-primary);
+    margin-bottom: var(--space-24);
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.form-group label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.form-group input,
+.form-group select {
+    padding: var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    font-family: var(--font-family-base);
+}
+
+.price-breakdown {
+    margin: var(--space-24) 0;
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--color-border);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-12);
+    font-size: var(--font-size-sm);
+}
+
+.price-row.total {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+}
+
+.btn-book {
+    width: 100%;
+    padding: var(--space-16);
+    background: var(--color-blue-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: background var(--duration-fast);
+}
+
+.btn-book:hover {
+    background: var(--color-blue-hover);
+}
+
+/* Checkout Flow */
+.checkout-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.checkout-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-32);
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    padding: var(--space-12);
+    background: var(--color-secondary);
+    position: relative;
+}
+
+.step.active {
+    background: var(--color-blue-primary);
+    color: white;
+}
+
+.step.completed {
+    background: var(--color-success);
+    color: white;
+}
+
+.checkout-content {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-32);
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-16);
+    margin-top: var(--space-16);
+}
+
+.payment-method {
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-base);
+    padding: var(--space-16);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.payment-method:hover {
+    border-color: var(--color-blue-primary);
+}
+
+.payment-method.selected {
+    border-color: var(--color-blue-primary);
+    background: var(--color-bg-1);
+}
+
+.btn-next,
+.btn-back {
+    padding: var(--space-12) var(--space-32);
+    border: none;
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.btn-next {
+    background: var(--color-blue-primary);
+    color: white;
+}
+
+.btn-next:hover {
+    background: var(--color-blue-hover);
+}
+
+.btn-back {
+    background: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.checkout-actions {
+    display: flex;
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+}
+
+/* Success Page */
+.success-container {
+    max-width: 600px;
+    margin: var(--space-32) auto;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 80px;
+    color: var(--color-success);
+    margin-bottom: var(--space-24);
+}
+
+.booking-id {
+    background: var(--color-bg-3);
+    padding: var(--space-16);
+    border-radius: var(--radius-base);
+    margin: var(--space-24) 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Dashboard */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-24);
+}
+
+.role-switcher {
+    display: flex;
+    gap: var(--space-8);
+}
+
+.role-btn {
+    padding: var(--space-8) var(--space-16);
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    transition: all var(--duration-fast);
+}
+
+.role-btn.active {
+    background: var(--color-blue-primary);
+    color: white;
+    border-color: var(--color-blue-primary);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-24);
+    margin-bottom: var(--space-32);
+}
+
+.stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+}
+
+.stat-value {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-blue-primary);
+    margin-bottom: var(--space-8);
+}
+
+.stat-label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.star {
+    color: var(--color-orange-accent);
+}
+
+.error-message {
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-4);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-32);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-24);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: var(--font-size-3xl);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .search-bar {
+        flex-direction: column;
+    }
+    
+    .search-results-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .property-detail-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters-sidebar {
+        position: static;
+    }
+    
+    .attractions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">StayLocal</div>
+            <nav class="nav">
+                <a href="#" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" onclick="showPage('browse'); return false;">Browse</a>
+                <a href="#" onclick="showPage('how-it-works'); return false;">How It Works</a>
+                <a href="#" onclick="showPage('dashboard'); return false;">Dashboard</a>
+                <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Homepage -->
+    <div id="homepage" class="page">
+        <section class="hero">
+            <h1>Find Your Perfect Stay, Explore Local Experiences</h1>
+            <p>Discover authentic homestays and connect with local culture</p>
+            <div class="search-bar">
+                <div class="search-field">
+                    <label>Destination</label>
+                    <input type="text" id="search-destination" placeholder="Where are you going?" list="destinations-list">
+                    <datalist id="destinations-list">
+                        <option value="Delhi"></option>
+                        <option value="Goa"></option>
+                        <option value="Jaipur"></option>
+                        <option value="Himachal Pradesh"></option>
+                        <option value="Bangalore"></option>
+                    </datalist>
+                </div>
+                <div class="search-field">
+                    <label>Check-in</label>
+                    <input type="date" id="search-checkin">
+                </div>
+                <div class="search-field">
+                    <label>Check-out</label>
+                    <input type="date" id="search-checkout">
+                </div>
+                <div class="search-field">
+                    <label>Guests</label>
+                    <select id="search-guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5+ Guests</option>
+                    </select>
+                </div>
+                <button class="btn-search" onclick="performSearch()">Search</button>
+            </div>
+        </section>
+
+        <div class="container">
+            <section>
+                <h2 class="section-title">Featured Homestays</h2>
+                <div class="properties-grid" id="featured-properties"></div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Popular Destinations</h2>
+                <div class="destinations-grid" id="destinations"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Search Results Page -->
+    <div id="search-results-page" class="page hidden">
+        <div class="container">
+            <h2 class="section-title">Search Results</h2>
+            <div class="search-results-layout">
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>Price Range</h3>
+                        <div class="price-range">
+                            <input type="range" id="price-min" min="2000" max="50000" value="2000" step="500" oninput="updatePriceDisplay(); applyFilters();">
+                            <input type="range" id="price-max" min="2000" max="50000" value="50000" step="500" oninput="updatePriceDisplay(); applyFilters();">
+                            <div class="price-display">
+                                <span id="price-min-display">₹2,000</span>
+                                <span id="price-max-display">₹50,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Property Type</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="property-type" value="Apartment" onchange="applyFilters()">
+                                Apartment
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="property-type" value="House" onchange="applyFilters()">
+                                House
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="property-type" value="Villa" onchange="applyFilters()">
+                                Villa
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="property-type" value="Farmhouse" onchange="applyFilters()">
+                                Farmhouse
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Amenities</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="amenity-filter" value="WiFi" onchange="applyFilters()">
+                                WiFi
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="amenity-filter" value="Kitchen" onchange="applyFilters()">
+                                Kitchen
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="amenity-filter" value="Pool" onchange="applyFilters()">
+                                Pool
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="amenity-filter" value="AC" onchange="applyFilters()">
+                                AC
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="amenity-filter" value="Parking" onchange="applyFilters()">
+                                Parking
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="amenity-filter" value="Pet-friendly" onchange="applyFilters()">
+                                Pet-friendly
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Star Rating</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="rating-filter" value="5" onchange="applyFilters()">
+                                5 Stars
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="rating-filter" value="4" onchange="applyFilters()">
+                                4+ Stars
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="rating-filter" value="3" onchange="applyFilters()">
+                                3+ Stars
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <main>
+                    <div class="results-header">
+                        <div class="results-count" id="results-count">0 properties found</div>
+                        <div class="sort-dropdown">
+                            <select id="sort-select" onchange="applySorting()">
+                                <option value="default">Sort by</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="properties-grid" id="search-results"></div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Page -->
+    <div id="property-detail-page" class="page hidden">
+        <div class="container">
+            <div class="property-detail-layout">
+                <main>
+                    <div class="gallery">
+                        <img id="detail-main-image" class="main-image" src="" alt="Property">
+                        <div class="thumbnail-carousel" id="thumbnail-carousel"></div>
+                    </div>
+
+                    <div class="property-header">
+                        <h1 class="property-title" id="detail-name"></h1>
+                        <div class="property-location" id="detail-location"></div>
+                        <div class="host-info">
+                            <span>Host: <strong id="detail-host"></strong></span>
+                            <span class="verified-badge" id="detail-verified">✓ Verified</span>
+                        </div>
+                        <div class="property-rating">
+                            <span class="star">★</span>
+                            <span id="detail-rating"></span>
+                            <span id="detail-reviews"></span>
+                        </div>
+                    </div>
+
+                    <p class="description" id="detail-description"></p>
+
+                    <h3 class="section-title">Amenities</h3>
+                    <div class="amenities-list" id="detail-amenities"></div>
+
+                    <div class="house-rules">
+                        <h3>House Rules</h3>
+                        <ul id="detail-rules"></ul>
+                    </div>
+
+                    <div class="reviews">
+                        <h3 class="section-title">Reviews</h3>
+                        <div id="detail-reviews-list"></div>
+                    </div>
+
+                    <div class="attractions-section">
+                        <h3 class="section-title">Nearby Attractions</h3>
+                        <div class="tabs">
+                            <button class="tab active" onclick="switchAttractionTab('all')">All</button>
+                            <button class="tab" onclick="switchAttractionTab('Restaurant')">Restaurants</button>
+                            <button class="tab" onclick="switchAttractionTab('Museum')">Museums</button>
+                            <button class="tab" onclick="switchAttractionTab('Nature')">Nature</button>
+                            <button class="tab" onclick="switchAttractionTab('Activity')">Activities</button>
+                        </div>
+                        <div class="attractions-grid" id="attractions-list"></div>
+                    </div>
+                </main>
+
+                <aside class="booking-sidebar">
+                    <div class="nightly-rate">
+                        ₹<span id="booking-price"></span>/night
+                    </div>
+                    <div class="booking-form">
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" id="booking-checkin">
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" id="booking-checkout">
+                        </div>
+                        <div class="form-group">
+                            <label>Guests</label>
+                            <select id="booking-guests">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span>₹<span id="breakdown-price"></span> × <span id="breakdown-nights">0</span> nights</span>
+                            <span>₹<span id="breakdown-subtotal">0</span></span>
+                        </div>
+                        <div class="price-row">
+                            <span>Cleaning fee</span>
+                            <span>₹500</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Service fee</span>
+                            <span>₹<span id="breakdown-service">0</span></span>
+                        </div>
+                        <div class="price-row">
+                            <span>Taxes</span>
+                            <span>₹<span id="breakdown-tax">0</span></span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Total</span>
+                            <span>₹<span id="breakdown-total">0</span></span>
+                        </div>
+                    </div>
+                    <button class="btn-book" onclick="startCheckout()">Book Now</button>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout-page" class="page hidden">
+        <div class="container">
+            <div class="checkout-container">
+                <h2 class="section-title">Complete Your Booking</h2>
+                <div class="checkout-steps">
+                    <div class="step active" id="step-1">1. Confirm Dates</div>
+                    <div class="step" id="step-2">2. Guest Details</div>
+                    <div class="step" id="step-3">3. Payment</div>
+                    <div class="step" id="step-4">4. Review</div>
+                </div>
+
+                <div class="checkout-content">
+                    <!-- Step 1 -->
+                    <div id="checkout-step-1" class="checkout-step">
+                        <h3>Confirm Your Dates and Guests</h3>
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" id="checkout-checkin" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" id="checkout-checkout" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Guests</label>
+                            <input type="number" id="checkout-guests" readonly>
+                        </div>
+                        <div class="checkout-actions">
+                            <button class="btn-next" onclick="nextCheckoutStep(2)">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div id="checkout-step-2" class="checkout-step hidden">
+                        <h3>Enter Guest Details</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="guest-name" placeholder="Enter your full name">
+                            <span class="error-message hidden" id="name-error">Please enter your name</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="guest-email" placeholder="your.email@example.com">
+                            <span class="error-message hidden" id="email-error">Please enter a valid email</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="guest-phone" placeholder="+91 XXXXX XXXXX">
+                            <span class="error-message hidden" id="phone-error">Please enter a valid phone number</span>
+                        </div>
+                        <div class="checkout-actions">
+                            <button class="btn-back" onclick="previousCheckoutStep(1)">Back</button>
+                            <button class="btn-next" onclick="validateAndContinue(3)">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div id="checkout-step-3" class="checkout-step hidden">
+                        <h3>Select Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method" onclick="selectPaymentMethod('card')">
+                                <h4>Credit/Debit Card</h4>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                                <h4>UPI</h4>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('wallet')">
+                                <h4>Wallet</h4>
+                            </div>
+                            <div class="payment-method" onclick="selectPaymentMethod('netbanking')">
+                                <h4>Net Banking</h4>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selected-payment" value="">
+                        <span class="error-message hidden" id="payment-error">Please select a payment method</span>
+                        <div class="checkout-actions">
+                            <button class="btn-back" onclick="previousCheckoutStep(2)">Back</button>
+                            <button class="btn-next" onclick="validatePaymentAndContinue(4)">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div id="checkout-step-4" class="checkout-step hidden">
+                        <h3>Review Your Booking</h3>
+                        <div style="margin: 20px 0;">
+                            <h4>Property</h4>
+                            <p id="review-property"></p>
+                            
+                            <h4 style="margin-top: 20px;">Guest Details</h4>
+                            <p id="review-guest"></p>
+                            
+                            <h4 style="margin-top: 20px;">Dates</h4>
+                            <p id="review-dates"></p>
+                            
+                            <h4 style="margin-top: 20px;">Total Amount</h4>
+                            <p id="review-total" style="font-size: 24px; font-weight: bold; color: var(--color-blue-primary);"></p>
+                        </div>
+                        <div class="checkout-actions">
+                            <button class="btn-back" onclick="previousCheckoutStep(3)">Back</button>
+                            <button class="btn-next" onclick="confirmBooking()">Confirm Booking</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Page -->
+    <div id="success-page" class="page hidden">
+        <div class="container">
+            <div class="success-container">
+                <div class="success-icon">✓</div>
+                <h1 class="section-title">Booking Confirmed!</h1>
+                <p>Your booking has been successfully confirmed. You will receive a confirmation email shortly.</p>
+                <div class="booking-id">
+                    Booking ID: <span id="confirmation-id"></span>
+                </div>
+                <div style="margin-top: 30px;">
+                    <h3>Booking Details</h3>
+                    <div id="confirmation-details" style="text-align: left; margin-top: 20px;"></div>
+                </div>
+                <button class="btn-next" style="margin-top: 30px;" onclick="showPage('home')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page hidden">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="section-title">Dashboard</h2>
+                <div class="role-switcher">
+                    <button class="role-btn active" onclick="switchRole('tourist')">Tourist</button>
+                    <button class="role-btn" onclick="switchRole('host')">Host</button>
+                    <button class="role-btn" onclick="switchRole('guide')">Guide</button>
+                    <button class="role-btn" onclick="switchRole('admin')">Admin</button>
+                </div>
+            </div>
+
+            <!-- Tourist Dashboard -->
+            <div id="tourist-dashboard" class="role-dashboard">
+                <h3>My Bookings</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Upcoming Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Saved Properties</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Past Trips</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Host Dashboard -->
+            <div id="host-dashboard" class="role-dashboard hidden">
+                <h3>Host Overview</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">New Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">87%</div>
+                        <div class="stat-label">Occupancy Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹45,000</div>
+                        <div class="stat-label">Monthly Earnings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide Dashboard -->
+            <div id="guide-dashboard" class="role-dashboard hidden">
+                <h3>Guide Overview</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">Tour Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Recommendations Published</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.9</div>
+                        <div class="stat-label">Guide Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="role-dashboard hidden">
+                <h3>Admin Overview</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">1,234</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">456</div>
+                        <div class="stat-label">Active Listings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">789</div>
+                        <div class="stat-label">Bookings This Month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹12.5L</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>StayLocal</h3>
+                <p>Your trusted platform for authentic homestay experiences</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" onclick="showPage('browse'); return false;">Browse Properties</a>
+                <a href="#" onclick="showPage('how-it-works'); return false;">How It Works</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Safety Information</a>
+                <a href="#">Cancellation Options</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: support@staylocal.com</p>
+                <p>Phone: +91 1800 123 4567</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data
+        const properties = [
+            {
+                id: 1,
+                name: "Cozy Downtown Apartment",
+                location: "Delhi",
+                price: 3500,
+                rating: 4.8,
+                reviews: 247,
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&h=350&fit=crop",
+                amenities: ["WiFi", "Kitchen", "AC", "Parking"],
+                description: "Beautiful modern apartment in the heart of the city with all amenities. Walking distance to markets and restaurants.",
+                host: "Raj Kumar",
+                verified: true,
+                maxGuests: 4,
+                bedrooms: 2,
+                bathrooms: 1,
+                type: "Apartment",
+                rules: ["No smoking", "Check-in after 2 PM", "Check-out before 11 AM"],
+                reviews_list: [
+                    { author: "Sarah M", rating: 5, text: "Amazing place! Host was very helpful and responsive." },
+                    { author: "John D", rating: 4, text: "Great location, clean and comfortable. Would recommend!" },
+                    { author: "Priya K", rating: 4, text: "Good value for money, would stay again." }
+                ],
+                attractions: [
+                    { name: "Spice Garden Restaurant", distance: 0.5, category: "Restaurant", rating: 4.7 },
+                    { name: "Heritage Museum", distance: 1.2, category: "Museum", rating: 4.5 },
+                    { name: "Central Park", distance: 0.8, category: "Nature", rating: 4.6 },
+                    { name: "Yoga Studio", distance: 0.3, category: "Activity", rating: 4.9 }
+                ]
+            },
+            {
+                id: 2,
+                name: "Beachfront Villa",
+                location: "Goa",
+                price: 8500,
+                rating: 4.9,
+                reviews: 189,
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&h=350&fit=crop",
+                amenities: ["Pool", "WiFi", "Kitchen", "Parking", "Beach Access"],
+                description: "Stunning beachfront villa with private pool and direct beach access. Perfect for families and groups.",
+                host: "Anjali Sharma",
+                verified: true,
+                maxGuests: 8,
+                bedrooms: 4,
+                bathrooms: 3,
+                type: "Villa",
+                rules: ["No parties", "Pool rules apply", "Beach etiquette required"],
+                reviews_list: [
+                    { author: "Michael T", rating: 5, text: "Best vacation ever! The villa exceeded expectations." },
+                    { author: "Emma R", rating: 5, text: "Magical sunsets from the beach. Highly recommend!" }
+                ],
+                attractions: [
+                    { name: "Beach Shack Cafe", distance: 0.2, category: "Restaurant", rating: 4.8 },
+                    { name: "Water Sports Center", distance: 0.5, category: "Activity", rating: 4.6 },
+                    { name: "Coconut Plantations", distance: 2, category: "Nature", rating: 4.4 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Mountain Farmhouse",
+                location: "Himachal Pradesh",
+                price: 4200,
+                rating: 4.7,
+                reviews: 156,
+                image: "https://images.unsplash.com/photo-1469022563149-aa64dbd37dae?w=500&h=350&fit=crop",
+                amenities: ["WiFi", "Kitchen", "AC", "Garden", "Hiking Trails"],
+                description: "Peaceful farmhouse surrounded by mountains and nature. Ideal for trekking and nature lovers.",
+                host: "Vikram Singh",
+                verified: true,
+                maxGuests: 6,
+                bedrooms: 3,
+                bathrooms: 2,
+                type: "Farmhouse",
+                rules: ["Respect nature", "No loud music after 10 PM"],
+                reviews_list: [
+                    { author: "David L", rating: 5, text: "Perfect mountain getaway!" },
+                    { author: "Lisa P", rating: 4, text: "Beautiful views and peaceful atmosphere." }
+                ],
+                attractions: [
+                    { name: "Mountain Trail", distance: 1, category: "Nature", rating: 4.9 },
+                    { name: "Local Cafe", distance: 0.8, category: "Restaurant", rating: 4.3 }
+                ]
+            },
+            {
+                id: 4,
+                name: "Historic Townhouse",
+                location: "Jaipur",
+                price: 5000,
+                rating: 4.6,
+                reviews: 203,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&h=350&fit=crop",
+                amenities: ["WiFi", "Kitchen", "AC", "Courtyard"],
+                description: "Charming historic townhouse in the pink city with traditional Rajasthani architecture.",
+                host: "Meera Rathore",
+                verified: true,
+                maxGuests: 5,
+                bedrooms: 3,
+                bathrooms: 2,
+                type: "House",
+                rules: ["No smoking", "Quiet hours after 11 PM"],
+                reviews_list: [
+                    { author: "Robert K", rating: 5, text: "Beautiful traditional house with modern amenities." },
+                    { author: "Sophie M", rating: 4, text: "Great location near major attractions." }
+                ],
+                attractions: [
+                    { name: "Hawa Mahal", distance: 1.5, category: "Museum", rating: 4.8 },
+                    { name: "Local Bazaar", distance: 0.5, category: "Activity", rating: 4.5 }
+                ]
+            },
+            {
+                id: 5,
+                name: "Modern Studio",
+                location: "Bangalore",
+                price: 2800,
+                rating: 4.5,
+                reviews: 178,
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&h=350&fit=crop",
+                amenities: ["WiFi", "Kitchen", "AC", "Parking"],
+                description: "Contemporary studio apartment perfect for business travelers and digital nomads.",
+                host: "Arjun Nair",
+                verified: true,
+                maxGuests: 2,
+                bedrooms: 1,
+                bathrooms: 1,
+                type: "Apartment",
+                rules: ["No pets", "Check-out before 12 PM"],
+                reviews_list: [
+                    { author: "James W", rating: 5, text: "Perfect for work trips, excellent WiFi." },
+                    { author: "Nina S", rating: 4, text: "Clean and modern, great location." }
+                ],
+                attractions: [
+                    { name: "Tech Park", distance: 0.3, category: "Activity", rating: 4.2 },
+                    { name: "Cafe Hub", distance: 0.2, category: "Restaurant", rating: 4.6 }
+                ]
+            }
+        ];
+
+        const destinations = [
+            { name: "Delhi", image: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=300&h=200&fit=crop" },
+            { name: "Goa", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop" },
+            { name: "Jaipur", image: "https://images.unsplash.com/photo-1489749798305-4fea3ba63d60?w=300&h=200&fit=crop" },
+            { name: "Himachal", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop" }
+        ];
+
+        // State
+        let currentProperty = null;
+        let filteredProperties = [...properties];
+        let searchFilters = {};
+        let bookingData = {};
+        let currentAttractionFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedProperties();
+            renderDestinations();
+            setMinDates();
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            if (pageId === 'home') {
+                document.getElementById('homepage').classList.remove('hidden');
+            } else if (pageId === 'browse') {
+                document.getElementById('search-results-page').classList.remove('hidden');
+                filteredProperties = [...properties];
+                renderSearchResults();
+            } else if (pageId === 'dashboard') {
+                document.getElementById('dashboard').classList.remove('hidden');
+            } else if (pageId === 'how-it-works' || pageId === 'contact') {
+                alert('This page is coming soon!');
+                document.getElementById('homepage').classList.remove('hidden');
+            }
+        }
+
+        // Render Functions
+        function renderFeaturedProperties() {
+            const container = document.getElementById('featured-properties');
+            container.innerHTML = properties.slice(0, 4).map(property => createPropertyCard(property)).join('');
+        }
+
+        function renderDestinations() {
+            const container = document.getElementById('destinations');
+            container.innerHTML = destinations.map(dest => `
+                <div class="destination-card" onclick="searchByDestination('${dest.name}')">
+                    <img src="${dest.image}" alt="${dest.name}" class="destination-image">
+                    <div class="destination-overlay">${dest.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function createPropertyCard(property) {
+            return `
+                <div class="property-card" onclick="viewProperty(${property.id})">
+                    <img src="${property.image}" alt="${property.name}" class="property-image">
+                    <div class="property-details">
+                        <div class="property-name">${property.name}</div>
+                        <div class="property-location">📍 ${property.location}</div>
+                        <div class="amenities">
+                            ${property.amenities.slice(0, 3).map(a => `<span class="amenity-badge">${a}</span>`).join('')}
+                        </div>
+                        <div class="property-footer">
+                            <div class="property-price">₹${property.price.toLocaleString()}/night</div>
+                            <div class="property-rating">
+                                <span class="star">★</span>
+                                <span>${property.rating} (${property.reviews})</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Search Functions
+        function performSearch() {
+            const destination = document.getElementById('search-destination').value;
+            const checkin = document.getElementById('search-checkin').value;
+            const checkout = document.getElementById('search-checkout').value;
+            const guests = document.getElementById('search-guests').value;
+
+            searchFilters = { destination, checkin, checkout, guests };
+            
+            filteredProperties = properties.filter(p => {
+                if (destination && !p.location.toLowerCase().includes(destination.toLowerCase())) return false;
+                if (guests && p.maxGuests < parseInt(guests)) return false;
+                return true;
+            });
+
+            document.getElementById('search-results-page').classList.remove('hidden');
+            document.getElementById('homepage').classList.add('hidden');
+            renderSearchResults();
+        }
+
+        function searchByDestination(destination) {
+            document.getElementById('search-destination').value = destination;
+            performSearch();
+        }
+
+        function renderSearchResults() {
+            const container = document.getElementById('search-results');
+            const countElement = document.getElementById('results-count');
+            
+            countElement.textContent = `${filteredProperties.length} properties found`;
+            container.innerHTML = filteredProperties.map(property => createPropertyCard(property)).join('');
+        }
+
+        // Filter Functions
+        function applyFilters() {
+            const minPrice = parseInt(document.getElementById('price-min').value);
+            const maxPrice = parseInt(document.getElementById('price-max').value);
+            
+            const propertyTypes = Array.from(document.querySelectorAll('.property-type:checked')).map(cb => cb.value);
+            const amenities = Array.from(document.querySelectorAll('.amenity-filter:checked')).map(cb => cb.value);
+            const ratings = Array.from(document.querySelectorAll('.rating-filter:checked')).map(cb => parseFloat(cb.value));
+
+            filteredProperties = properties.filter(p => {
+                if (p.price < minPrice || p.price > maxPrice) return false;
+                if (propertyTypes.length > 0 && !propertyTypes.includes(p.type)) return false;
+                if (amenities.length > 0 && !amenities.every(a => p.amenities.includes(a))) return false;
+                if (ratings.length > 0 && !ratings.some(r => p.rating >= r)) return false;
+                
+                // Apply search filters
+                if (searchFilters.destination && !p.location.toLowerCase().includes(searchFilters.destination.toLowerCase())) return false;
+                if (searchFilters.guests && p.maxGuests < parseInt(searchFilters.guests)) return false;
+                
+                return true;
+            });
+
+            applySorting();
+        }
+
+        function applySorting() {
+            const sortBy = document.getElementById('sort-select').value;
+            
+            if (sortBy === 'price-low') {
+                filteredProperties.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                filteredProperties.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filteredProperties.sort((a, b) => b.rating - a.rating);
+            }
+            
+            renderSearchResults();
+        }
+
+        function updatePriceDisplay() {
+            const minPrice = parseInt(document.getElementById('price-min').value);
+            const maxPrice = parseInt(document.getElementById('price-max').value);
+            document.getElementById('price-min-display').textContent = `₹${minPrice.toLocaleString()}`;
+            document.getElementById('price-max-display').textContent = `₹${maxPrice.toLocaleString()}`;
+        }
+
+        // Property Detail Functions
+        function viewProperty(id) {
+            currentProperty = properties.find(p => p.id === id);
+            if (!currentProperty) return;
+
+            // Update all detail fields
+            document.getElementById('detail-main-image').src = currentProperty.image;
+            document.getElementById('detail-name').textContent = currentProperty.name;
+            document.getElementById('detail-location').innerHTML = `📍 ${currentProperty.location}`;
+            document.getElementById('detail-host').textContent = currentProperty.host;
+            document.getElementById('detail-verified').style.display = currentProperty.verified ? 'inline-block' : 'none';
+            document.getElementById('detail-rating').textContent = currentProperty.rating;
+            document.getElementById('detail-reviews').textContent = `(${currentProperty.reviews} reviews)`;
+            document.getElementById('detail-description').textContent = currentProperty.description;
+
+            // Amenities
+            document.getElementById('detail-amenities').innerHTML = currentProperty.amenities.map(a => 
+                `<div class="amenity-item">✓ ${a}</div>`
+            ).join('');
+
+            // Rules
+            document.getElementById('detail-rules').innerHTML = currentProperty.rules.map(r => 
+                `<li>${r}</li>`
+            ).join('');
+
+            // Reviews
+            document.getElementById('detail-reviews-list').innerHTML = currentProperty.reviews_list.map(r => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">${r.author}</span>
+                        <span class="property-rating">${'★'.repeat(r.rating)}</span>
+                    </div>
+                    <div class="review-text">${r.text}</div>
+                </div>
+            `).join('');
+
+            // Attractions
+            currentAttractionFilter = 'all';
+            renderAttractions();
+
+            // Booking sidebar
+            document.getElementById('booking-price').textContent = currentProperty.price.toLocaleString();
+            document.getElementById('breakdown-price').textContent = currentProperty.price.toLocaleString();
+
+            // Show page
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            document.getElementById('property-detail-page').classList.remove('hidden');
+
+            // Setup price calculation
+            document.getElementById('booking-checkin').addEventListener('change', calculatePrice);
+            document.getElementById('booking-checkout').addEventListener('change', calculatePrice);
+        }
+
+        function switchAttractionTab(category) {
+            currentAttractionFilter = category;
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            renderAttractions();
+        }
+
+        function renderAttractions() {
+            if (!currentProperty) return;
+            
+            let attractions = currentProperty.attractions;
+            if (currentAttractionFilter !== 'all') {
+                attractions = attractions.filter(a => a.category === currentAttractionFilter);
+            }
+
+            document.getElementById('attractions-list').innerHTML = attractions.map(a => `
+                <div class="attraction-card">
+                    <div class="attraction-name">${a.name}</div>
+                    <div class="attraction-info">
+                        <span>${a.distance}km away</span>
+                        <span>★ ${a.rating}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function calculatePrice() {
+            const checkin = document.getElementById('booking-checkin').value;
+            const checkout = document.getElementById('booking-checkout').value;
+            
+            if (!checkin || !checkout || !currentProperty) return;
+            
+            const start = new Date(checkin);
+            const end = new Date(checkout);
+            const nights = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+            
+            if (nights <= 0) return;
+            
+            const subtotal = currentProperty.price * nights;
+            const serviceFee = Math.round(subtotal * 0.1);
+            const tax = Math.round(subtotal * 0.12);
+            const total = subtotal + 500 + serviceFee + tax;
+            
+            document.getElementById('breakdown-nights').textContent = nights;
+            document.getElementById('breakdown-subtotal').textContent = subtotal.toLocaleString();
+            document.getElementById('breakdown-service').textContent = serviceFee.toLocaleString();
+            document.getElementById('breakdown-tax').textContent = tax.toLocaleString();
+            document.getElementById('breakdown-total').textContent = total.toLocaleString();
+
+            bookingData = {
+                property: currentProperty,
+                checkin,
+                checkout,
+                nights,
+                subtotal,
+                serviceFee,
+                tax,
+                total,
+                guests: document.getElementById('booking-guests').value
+            };
+        }
+
+        // Checkout Functions
+        function startCheckout() {
+            const checkin = document.getElementById('booking-checkin').value;
+            const checkout = document.getElementById('booking-checkout').value;
+            const guests = document.getElementById('booking-guests').value;
+
+            if (!checkin || !checkout) {
+                alert('Please select check-in and check-out dates');
+                return;
+            }
+
+            calculatePrice();
+
+            document.getElementById('checkout-checkin').value = checkin;
+            document.getElementById('checkout-checkout').value = checkout;
+            document.getElementById('checkout-guests').value = guests;
+
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            document.getElementById('checkout-page').classList.remove('hidden');
+            
+            resetCheckoutSteps();
+        }
+
+        function resetCheckoutSteps() {
+            document.querySelectorAll('.checkout-step').forEach(step => step.classList.add('hidden'));
+            document.getElementById('checkout-step-1').classList.remove('hidden');
+            
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            document.getElementById('step-1').classList.add('active');
+        }
+
+        function nextCheckoutStep(stepNum) {
+            document.querySelectorAll('.checkout-step').forEach(step => step.classList.add('hidden'));
+            document.getElementById(`checkout-step-${stepNum}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.step').forEach((step, idx) => {
+                step.classList.remove('active');
+                if (idx < stepNum - 1) {
+                    step.classList.add('completed');
+                } else if (idx === stepNum - 1) {
+                    step.classList.add('active');
+                }
+            });
+        }
+
+        function previousCheckoutStep(stepNum) {
+            nextCheckoutStep(stepNum);
+        }
+
+        function validateAndContinue(nextStep) {
+            const name = document.getElementById('guest-name').value.trim();
+            const email = document.getElementById('guest-email').value.trim();
+            const phone = document.getElementById('guest-phone').value.trim();
+
+            let valid = true;
+
+            if (!name) {
+                document.getElementById('name-error').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('name-error').classList.add('hidden');
+            }
+
+            if (!email || !email.includes('@')) {
+                document.getElementById('email-error').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('email-error').classList.add('hidden');
+            }
+
+            if (!phone || phone.length < 10) {
+                document.getElementById('phone-error').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('phone-error').classList.add('hidden');
+            }
+
+            if (valid) {
+                bookingData.guestName = name;
+                bookingData.guestEmail = email;
+                bookingData.guestPhone = phone;
+                nextCheckoutStep(nextStep);
+            }
+        }
+
+        function selectPaymentMethod(method) {
+            document.querySelectorAll('.payment-method').forEach(pm => pm.classList.remove('selected'));
+            event.target.closest('.payment-method').classList.add('selected');
+            document.getElementById('selected-payment').value = method;
+            document.getElementById('payment-error').classList.add('hidden');
+        }
+
+        function validatePaymentAndContinue(nextStep) {
+            const payment = document.getElementById('selected-payment').value;
+            if (!payment) {
+                document.getElementById('payment-error').classList.remove('hidden');
+                return;
+            }
+
+            bookingData.paymentMethod = payment;
+
+            // Update review
+            document.getElementById('review-property').textContent = `${bookingData.property.name} - ${bookingData.property.location}`;
+            document.getElementById('review-guest').textContent = `${bookingData.guestName} (${bookingData.guestEmail})`;
+            document.getElementById('review-dates').textContent = `${bookingData.checkin} to ${bookingData.checkout} (${bookingData.nights} nights)`;
+            document.getElementById('review-total').textContent = `₹${bookingData.total.toLocaleString()}`;
+
+            nextCheckoutStep(nextStep);
+        }
+
+        function confirmBooking() {
+            const bookingId = 'SL' + Date.now();
+            
+            document.getElementById('confirmation-id').textContent = bookingId;
+            document.getElementById('confirmation-details').innerHTML = `
+                <p><strong>Property:</strong> ${bookingData.property.name}</p>
+                <p><strong>Location:</strong> ${bookingData.property.location}</p>
+                <p><strong>Check-in:</strong> ${bookingData.checkin}</p>
+                <p><strong>Check-out:</strong> ${bookingData.checkout}</p>
+                <p><strong>Guests:</strong> ${bookingData.guests}</p>
+                <p><strong>Total Amount:</strong> ₹${bookingData.total.toLocaleString()}</p>
+                <p><strong>Payment Method:</strong> ${bookingData.paymentMethod.toUpperCase()}</p>
+            `;
+
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            document.getElementById('success-page').classList.remove('hidden');
+        }
+
+        // Dashboard Functions
+        function switchRole(role) {
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.role-dashboard').forEach(dash => dash.classList.add('hidden'));
+            document.getElementById(`${role}-dashboard`).classList.remove('hidden');
+        }
+
+        // Utility Functions
+        function setMinDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('search-checkin').min = today;
+            document.getElementById('search-checkout').min = today;
+            document.getElementById('booking-checkin').min = today;
+            document.getElementById('booking-checkout').min = today;
+        }
+    </script>
+</body>
+</html>
